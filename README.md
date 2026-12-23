@@ -6,7 +6,7 @@ A Claude Code plugin that opens your Instagram DMs a few times a day, finds the 
 whitelisted friends sent you, reads the room (the top comments), and reacts with a fitting emoji.
 Once per run it also sends the friend a short funny reply about the standout reel.
 
-<!-- TODO: demo GIF -->
+> **Status:** working toy project. It breaks whenever Instagram changes its page.
 
 ---
 
@@ -23,7 +23,25 @@ Once per run it also sends the friend a short funny reply about the standout ree
 
 ---
 
+## Three safety rules
+
+- **Whitelist:** it only opens chats with friends you added. Nobody else is touched.
+- **Dry run:** `/reel-reactor:dry-run on` reads everything and finds the buttons, but clicks and sends nothing.
+- **Reading and acting are separate:** the collect step can only read. Only the act step can react or reply, and it checks each result afterwards.
+
 ## How it works
+
+```mermaid
+flowchart LR
+    T[Scheduled task] --> C[collect.js: read only]
+    C -->|new reels and comments| J[Claude picks emoji and reply]
+    J --> A[act.js: react and reply]
+    C <--> I[Instagram in its own browser]
+    A --> I
+    A -->|checks the result| I
+```
+
+In detail:
 
 ```
 Claude app Scheduled task (9am / 12pm / 5pm)  ─▶  /reel-reactor:react
@@ -274,6 +292,10 @@ config/reel-reactor.example.json  config template and defaults
 - [ ] Per-friend emoji preferences
 - [ ] Headless mode after first login
 
+## Credits
+
+Built by Atinder Harika with Claude Code.
+
 ## License
 
-MIT
+[MIT](LICENSE)
