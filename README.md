@@ -27,7 +27,7 @@ Once per run it also sends the friend a short funny reply about the standout ree
 
 - **Whitelist:** it only opens chats with friends you added. Nobody else is touched.
 - **Dry run:** `/reel-reactor:dry-run on` reads everything and finds the buttons, but clicks and sends nothing.
-- **Reading and acting are separate:** the collect step can only read. Only the act step can react or reply, and it checks each result afterwards.
+- **Reading and acting are separate:** the collect step only reads. Only the act step reacts or replies, and it checks each result afterwards.
 
 ## How it works
 
