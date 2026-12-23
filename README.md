@@ -8,6 +8,10 @@ Once per run it also sends the friend a short funny reply about the standout ree
 
 > **Status:** working toy project. It breaks whenever Instagram changes its page.
 
+[![Watch the demo](https://img.youtube.com/vi/KjHIPrAxJ-A/hqdefault.jpg)](https://youtu.be/KjHIPrAxJ-A)
+
+[Watch the demo on YouTube](https://youtu.be/KjHIPrAxJ-A)
+
 ---
 
 ## ⚠️ Disclaimer
